@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bienvenido a B Smart</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#6B2FEB;
+  --pdark:#1A0A3C;
+  --pmid:#2D1270;
+  --yellow:#F5A623;
+  --white:#fff;
+  --light:#E8DEFF;
+  --card-bg:rgba(255,255,255,0.06);
+  --card-border:rgba(140,90,255,0.45);
+  --card-glow:rgba(107,47,235,0.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--pdark);color:var(--white);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.9rem 2.5rem;background:rgba(26,10,60,.92);backdrop-filter:blur(18px);border-bottom:1px solid rgba(107,47,235,.35)}
+.nav-logo{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;display:flex;align-items:center;gap:.6rem}
+.b-icon{width:28px;height:28px;background:var(--yellow);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:800;color:var(--pdark)}
+.nav-logo span{color:var(--yellow)}
+.nav-dots{display:flex;gap:.5rem}
+.nd{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer;transition:all .3s}
+.nd.active{background:var(--yellow);transform:scale(1.4)}
+
+/* ── SECTIONS ── */
+section{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:6rem 2rem 4rem;position:relative;opacity:0;transform:translateY(50px);transition:opacity .8s ease,transform .8s ease}
+section.visible{opacity:1;transform:translateY(0)}
+.wrap{max-width:1100px;width:100%;position:relative;z-index:1}
+hr{border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(107,47,235,.5),transparent);margin:0}
+
+/* ── B PATTERN ── */
+.bpat{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bpat::before{content:'B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B B';position:absolute;inset:-10px;font-family:'Syne',sans-serif;font-size:4rem;font-weight:800;color:rgba(107,47,235,.1);letter-spacing:2rem;line-height:5rem;word-break:break-all}
+
+/* ── SHARED TYPOGRAPHY ── */
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;margin-bottom:.4rem}
+.sec-title .acc{color:var(--yellow)}
+.sec-sub{color:var(--light);font-size:.9rem;font-weight:300;margin-bottom:2.5rem}
+.big-label{font-family:'Syne',sans-serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:800;color:var(--yellow);line-height:1;margin-bottom:.8rem}
+.body-text{font-size:1rem;line-height:1.8;color:var(--light);font-weight:300;margin-bottom:1.5rem}
+.body-text strong{color:var(--white);font-weight:500}
+
+/* ── GLOWING CARD MIXIN ── */
+.gcard{
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:16px;
+  box-shadow:0 0 18px var(--card-glow), inset 0 1px 0 rgba(255,255,255,.08);
+  transition:box-shadow .3s, border-color .3s, transform .3s, background .3s;
+}
+.gcard:hover{
+  box-shadow:0 0 32px rgba(107,47,235,.6), 0 0 8px rgba(245,166,35,.2), inset 0 1px 0 rgba(255,255,255,.12);
+  border-color:rgba(180,130,255,.7);
+  transform:translateY(-4px);
+}
+
+/* ════════════ HERO ════════════ */
+#hero{background:linear-gradient(135deg,var(--purple) 0%,var(--pdark) 65%);text-align:center;overflow:hidden}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(245,166,35,.15);border:1px solid var(--yellow);color:var(--yellow);padding:.4rem 1.2rem;border-radius:50px;font-size:.75rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.5rem;animation:fadeUp .8s .1s both}
+.hero-logo-row{display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:1.5rem;animation:fadeUp .8s .2s both}
+.hero-logo-icon{width:56px;height:56px;background:var(--yellow);border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--pdark);box-shadow:0 0 30px rgba(245,166,35,.5)}
+.hero-logo-text .main{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800}
+.hero-logo-text .sub{font-size:.7rem;letter-spacing:.2em;color:var(--light);text-transform:uppercase}
+.hero-h1{font-family:'Syne',sans-serif;font-size:clamp(3rem,6.5vw,5.5rem);font-weight:800;line-height:1;margin-bottom:1.5rem;animation:fadeUp .8s .3s both}
+.hero-h1 .acc{color:var(--yellow)}
+.hero-p{font-size:1.1rem;color:var(--light);font-weight:300;line-height:1.7;max-width:480px;margin:0 auto 2.5rem;animation:fadeUp .8s .4s both}
+.scroll-hint{display:inline-flex;align-items:center;gap:.6rem;color:rgba(255,255,255,.4);font-size:.75rem;letter-spacing:.1em;cursor:pointer;animation:bounce 2s infinite}
+.scroll-hint svg{width:16px}
+
+/* ════════════ MISIÓN ════════════ */
+#mision{background:var(--pdark)}
+.mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.pill-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.pill{background:rgba(107,47,235,.25);border:1px solid rgba(140,90,255,.5);box-shadow:0 0 12px rgba(107,47,235,.25);padding:.5rem 1.1rem;border-radius:50px;font-size:.85rem;font-weight:500;transition:all .3s;cursor:default}
+.pill:hover{background:var(--purple);box-shadow:0 0 22px rgba(107,47,235,.6);transform:translateY(-2px)}
+
+/* ════════════ VALORES ════════════ */
+#valores{background:var(--pmid)}
+.valores-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:1.2rem}
+.valores-grid-bottom{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;max-width:66%;margin:0 auto}
+.val-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;flex:1;word-break:break-word;hyphens:none;line-height:1.2}
+.val-card{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(140,90,255,.4);
+  border-radius:18px;
+  overflow:hidden;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(107,47,235,.3), inset 0 1px 0 rgba(255,255,255,.07);
+  transition:all .35s;
+  position:relative;
+}
+.val-card::before{
+  content:'';position:absolute;inset:0;border-radius:18px;
+  background:radial-gradient(ellipse at 50% 0%, rgba(140,90,255,.18) 0%, transparent 70%);
+  pointer-events:none;
+}
+.val-card:hover{
+  box-shadow:0 0 36px rgba(107,47,235,.55), 0 0 10px rgba(245,166,35,.15), inset 0 1px 0 rgba(255,255,255,.12);
+  border-color:rgba(180,130,255,.7);
+  transform:translateY(-5px);
+}
+.val-card.open{
+  border-color:var(--yellow);
+  box-shadow:0 0 36px rgba(107,47,235,.5), 0 0 16px rgba(245,166,35,.25), inset 0 1px 0 rgba(255,255,255,.1);
+  background:rgba(107,47,235,.18);
+}
+.val-head{padding:1.2rem 1.5rem 0.8rem;display:flex;align-items:center;gap:.8rem;position:relative;z-index:1}
+.val-icon{width:40px;height:40px;background:var(--yellow);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;color:var(--pdark);box-shadow:0 0 16px rgba(245,166,35,.4)}
+.val-card.open .val-arrow{transform:rotate(180deg)}
+.val-body{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.val-card.open .val-body{max-height:200px}
+.val-body{max-height:none !important}
+.val-body p{padding:0 1.5rem 1.5rem;font-size:.88rem;line-height:1.7;color:var(--light);font-weight:300}
+.val-body strong{color:var(--white);font-weight:600}
+
+/* ════════════ MÉTODO — SERPENTINE ROAD ════════════ */
+#metodo{background:var(--pdark)}
+.road-wrap{margin-top:2.5rem;position:relative}
+
+/* The S-curve SVG road sits behind steps */
+.road-svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+
+.road-rows{display:flex;flex-direction:column;gap:0;position:relative;z-index:1}
+.road-row{display:flex;gap:1.2rem;padding:.5rem 0}
+/* Alternate rows: even rows go right→left visually (reversed) */
+.road-row.rtl{flex-direction:row-reverse}
+
+.rm-step{
+  flex:1;max-width:calc(33.33% - .8rem);
+  display:flex;gap:1rem;align-items:flex-start;
+  padding:1.2rem;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(140,90,255,.4);
+  border-radius:14px;
+  box-shadow:0 0 18px rgba(107,47,235,.25), inset 0 1px 0 rgba(255,255,255,.06);
+  cursor:pointer;
+  transition:all .3s;
+  position:relative;
+}
+.rm-step:hover,.rm-step.active-step{
+  background:rgba(107,47,235,.22);
+  border-color:rgba(180,130,255,.7);
+  box-shadow:0 0 32px rgba(107,47,235,.5), 0 0 8px rgba(245,166,35,.15), inset 0 1px 0 rgba(255,255,255,.1);
+  transform:translateY(-3px);
+}
+.rm-node{
+  flex-shrink:0;width:36px;height:36px;border-radius:50%;
+  background:var(--pdark);border:2px solid var(--purple);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:.85rem;
+  color:var(--yellow);transition:all .3s;
+}
+.rm-step.active-step .rm-node,.rm-step:hover .rm-node{background:var(--purple);border-color:var(--yellow);box-shadow:0 0 14px rgba(107,47,235,.7)}
+.rm-content .rm-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;color:var(--yellow);margin-bottom:.3rem}
+.rm-desc{font-size:.78rem;line-height:1.6;color:var(--light);font-weight:300;max-height:0;overflow:hidden;transition:max-height .4s ease}
+.rm-step.active-step .rm-desc,.rm-step:hover .rm-desc{max-height:150px}
+
+/* Connector arrows between rows */
+.road-connector{
+  display:flex;align-items:center;justify-content:center;
+  height:3rem;position:relative;z-index:1;
+}
+.road-connector svg{width:60px;height:40px;overflow:visible}
+/* Left connector (end of LTR row → start of RTL row) */
+.conn-right{justify-content:flex-end;padding-right:calc(33.33% / 2 - 30px)}
+/* Right connector (end of RTL row → start of next LTR row) */
+.conn-left{justify-content:flex-start;padding-left:calc(33.33% / 2 - 30px)}
+
+.rm-repeat{
+  background:rgba(245,166,35,.1);
+  border:1px solid rgba(245,166,35,.5);
+  box-shadow:0 0 20px rgba(245,166,35,.2);
+  border-radius:14px;
+  padding:1rem 1.8rem;
+  margin-top:1.5rem;
+  display:flex;align-items:center;gap:.8rem;
+  font-size:.9rem;color:var(--yellow);font-weight:500;
+  position:relative;z-index:1;
+}
+
+/* ════════════ ACUERDOS ════════════ */
+#acuerdos{background:var(--pmid)}
+.atabs{display:flex;gap:.8rem;margin-bottom:2rem;flex-wrap:wrap}
+.atab{padding:.6rem 1.5rem;border-radius:50px;border:1px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.5);font-family:'DM Sans',sans-serif;font-size:.88rem;cursor:pointer;transition:all .3s}
+.atab.active,.atab:hover{background:var(--purple);border-color:var(--purple);color:var(--white);box-shadow:0 0 20px rgba(107,47,235,.5)}
+.atab-no.active,.atab-no:hover{background:rgba(245,166,35,.15);border-color:var(--yellow);color:var(--yellow);box-shadow:0 0 20px rgba(245,166,35,.3)}
+.acuerdo-content{display:none}
+.acuerdo-content.active{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.ac-card{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(140,90,255,.4);
+  border-radius:14px;overflow:hidden;cursor:pointer;
+  box-shadow:0 0 16px rgba(107,47,235,.25), inset 0 1px 0 rgba(255,255,255,.06);
+  transition:all .3s;
+}
+.ac-card:hover,.ac-card.open{
+  background:rgba(107,47,235,.18);
+  border-color:rgba(180,130,255,.7);
+  box-shadow:0 0 28px rgba(107,47,235,.5), inset 0 1px 0 rgba(255,255,255,.1);
+}
+.no-tab .ac-card:hover,.no-tab .ac-card.open{
+  background:rgba(245,166,35,.08);
+  border-color:rgba(245,166,35,.6);
+  box-shadow:0 0 24px rgba(245,166,35,.25);
+}
+.ac-head{padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1rem}
+.ac-icon{font-size:1.2rem;flex-shrink:0}
+.ac-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;flex:1}
+.ac-arrow{color:var(--yellow);font-size:.75rem;transition:transform .3s;margin-left:auto}
+.ac-card.open .ac-arrow{transform:rotate(180deg)}
+.ac-body{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.ac-card.open .ac-body{max-height:200px}
+.ac-body p{padding:.2rem 1.5rem 1.2rem;font-size:.85rem;line-height:1.65;color:var(--light);font-weight:300}
+
+/* ════════════ PROMESAS ════════════ */
+#promesas{background:var(--pdark)}
+.ptabs{display:flex;gap:.8rem;margin-bottom:2rem;flex-wrap:wrap}
+.ptab{padding:.6rem 1.5rem;border-radius:50px;border:1px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.5);font-family:'DM Sans',sans-serif;font-size:.88rem;cursor:pointer;transition:all .3s}
+.ptab.active,.ptab:hover{background:var(--purple);border-color:var(--purple);color:var(--white);box-shadow:0 0 20px rgba(107,47,235,.5)}
+.ptab-no.active,.ptab-no:hover{background:rgba(245,166,35,.15);border-color:var(--yellow);color:var(--yellow);box-shadow:0 0 20px rgba(245,166,35,.3)}
+.pcontent{display:none}
+.pcontent.active{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.p-card{
+  padding:1.8rem;border-radius:16px;cursor:default;
+  transition:transform .3s, box-shadow .3s;
+}
+.p-card:hover{transform:translateY(-5px)}
+.psi .p-card{
+  background:rgba(107,47,235,.12);
+  border:1px solid rgba(140,90,255,.45);
+  box-shadow:0 0 20px rgba(107,47,235,.3), inset 0 1px 0 rgba(255,255,255,.07);
+}
+.psi .p-card:hover{box-shadow:0 0 36px rgba(107,47,235,.55), inset 0 1px 0 rgba(255,255,255,.1)}
+.pno .p-card{
+  background:rgba(245,166,35,.06);
+  border:1px solid rgba(245,166,35,.28);
+  box-shadow:0 0 16px rgba(245,166,35,.1), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.pno .p-card:hover{box-shadow:0 0 28px rgba(245,166,35,.25)}
+.p-icon{font-size:1.8rem;margin-bottom:.8rem}
+.p-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:.5rem;color:var(--yellow)}
+.pno .p-title{color:rgba(255,150,150,.9)}
+.p-desc{font-size:.83rem;line-height:1.65;color:var(--light);font-weight:300}
+
+/* ════════════ CIERRE ════════════ */
+#cierre{background:linear-gradient(135deg,var(--purple) 0%,var(--pdark) 100%);text-align:center;overflow:hidden}
+.cierre-title{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:800;line-height:1;margin-bottom:1rem}
+.cierre-title .acc{color:var(--yellow)}
+.cierre-sub{font-size:1.05rem;color:var(--light);font-weight:300;max-width:420px;margin:0 auto 1.5rem;line-height:1.7;font-style:italic}
+.cta{display:inline-block;background:var(--yellow);color:var(--pdark);font-family:'Syne',sans-serif;font-weight:800;font-size:.95rem;padding:.9rem 2.4rem;border-radius:50px;text-decoration:none;box-shadow:0 0 30px rgba(245,166,35,.4);transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(245,166,35,.55)}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .mv-grid{grid-template-columns:1fr}
+  .road-row,.road-row.rtl{flex-direction:column}
+  .rm-step{max-width:100%}
+  .road-connector{display:none}
+  nav{padding:.9rem 1.5rem}
+  .nav-dots{display:none}
+  section{padding:5rem 1.2rem 3rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="b-icon">B</div>
+    B <span>SMART</span>
+  </div>
+  <div class="nav-dots">
+    <div class="nd active" onclick="scrollToSection('hero')"></div>
+    <div class="nd" onclick="scrollToSection('mision')"></div>
+    <div class="nd" onclick="scrollToSection('valores')"></div>
+    <div class="nd" onclick="scrollToSection('metodo')"></div>
+    <div class="nd" onclick="scrollToSection('acuerdos')"></div>
+    <div class="nd" onclick="scrollToSection('promesas')"></div>
+    <div class="nd" onclick="scrollToSection('cierre')"></div>
+  </div>
+</nav>
+
+<!-- ══════ HERO ══════ -->
+<section id="hero">
+  <div class="bpat"></div>
+  <div class="wrap" style="text-align:center">
+    <div class="hero-logo-row">
+      <div class="hero-logo-icon">B</div>
+      <div class="hero-logo-text">
+        <div class="main" style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800">B SMART</div>
+        <div class="sub" style="font-size:.7rem;letter-spacing:.2em;color:var(--light);text-transform:uppercase">Comunicaciones Inteligentes</div>
+      </div>
+    </div>
+    <div class="hero-badge">✦ ¡Bienvenido a bordo!</div>
+    <h1 class="hero-h1">Nos <span class="acc">encanta</span><br>tenerte por aquí</h1>
+<style>#hero .hero-h1{white-space:nowrap}</style>
+    <p class="hero-p">Transformamos tus ideas en contenido de calidad<br>mediante un método de acompañamiento cercano y sencillo.</p>
+    <div class="scroll-hint" onclick="scrollToSection('mision')">
+      <span>Descubre más</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </div>
+</section>
+<hr>
+
+<!-- ══════ MISIÓN & VISIÓN ══════ -->
+<section id="mision">
+  <div class="bpat"></div>
+  <div class="wrap">
+    <div class="mv-grid">
+      <div>
+        <div class="big-label">Misión</div>
+        <p class="body-text">Transformamos <strong>tus ideas</strong> en <strong>contenido de calidad</strong> mediante <strong>un método</strong> de acompañamiento cercano y sencillo.</p>
+        <div class="big-label">Visión</div>
+        <p class="body-text">Potenciar el contenido de <strong>marcas con propósito.</strong></p>
+        <div class="pill-row">
+          <span class="pill">🤝 Acompañamiento</span>
+          <span class="pill">✨ Transformación</span>
+          <span class="pill">🚀 Potenciar</span>
+          <span class="pill">🎯 Propósito</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1.2rem;padding-top:.5rem">
+        <div class="gcard" style="padding:1.8rem">
+          <div style="font-size:2rem;margin-bottom:.6rem">💡</div>
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--yellow);margin-bottom:.5rem">Contenido de calidad</div>
+          <p style="font-size:.88rem;line-height:1.65;color:var(--light);font-weight:300">Cada pieza que creamos está pensada estratégicamente para comunicar con propósito y coherencia.</p>
+        </div>
+        <div class="gcard" style="padding:1.8rem">
+          <div style="font-size:2rem;margin-bottom:.6rem">🤝</div>
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--yellow);margin-bottom:.5rem">Acompañamiento cercano</div>
+          <p style="font-size:.88rem;line-height:1.65;color:var(--light);font-weight:300">No trabajas solo. <strong style="color:var(--white);font-weight:600">Estamos contigo en cada paso del proceso</strong>, desde la idea hasta la publicación.</p>
+        </div>
+        <div class="gcard" style="padding:1.8rem">
+          <div style="font-size:2rem;margin-bottom:.6rem">🎯</div>
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--yellow);margin-bottom:.5rem">Marcas con propósito</div>
+          <p style="font-size:.88rem;line-height:1.65;color:var(--light);font-weight:300">Humanizamos tu marca, le damos voz e intención para que resuene con tu audiencia ideal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr>
+
+<!-- ══════ VALORES ══════ -->
+<section id="valores">
+  <div class="wrap">
+    <div class="sec-title">Nuestros <span class="acc">Valores</span></div>
+    <p class="sec-sub">Lo que nos mueve, lo que nos define, lo que nos une</p>
+    <div class="valores-grid">
+      <div class="val-card">
+        <div class="val-head">
+          <div class="val-icon">🤝</div>
+          <div class="val-title">Confianza</div>
+        </div>
+        <div class="val-body"><p>Para obtener resultados, es clave que el cliente <strong>confíe en el método establecido</strong> y lo siga con <strong>consistencia</strong>, respetando los lineamientos y el proceso acordado.</p></div>
+      </div>
+      <div class="val-card">
+        <div class="val-head">
+          <div class="val-icon">💎</div>
+          <div class="val-title">Honestidad</div>
+        </div>
+        <div class="val-body"><p>Trabajamos con <strong>transparencia</strong>, tanto en los resultados como en la información que el cliente suministra, para tomar decisiones basadas en <strong>datos reales</strong> y expectativas claras.</p></div>
+      </div>
+      <div class="val-card">
+        <div class="val-head">
+          <div class="val-icon">✅</div>
+          <div class="val-title">Responsabilidad</div>
+        </div>
+        <div class="val-body"><p>Nos mantenemos <strong>alineados y congruentes</strong> con lo que prometemos, enfocándonos únicamente en lo que está dentro de <strong>nuestro alcance y capacidades</strong>.</p></div>
+      </div>
+    </div>
+    <div class="valores-grid-bottom">
+      <div class="val-card">
+        <div class="val-head">
+          <div class="val-icon">🔥</div>
+          <div class="val-title">Pasión</div>
+        </div>
+        <div class="val-body"><p>Nos mueve lo que hacemos y trabajamos con <strong>atención al detalle</strong> para asegurar contenido de <strong>alta calidad</strong>. Esperamos la misma claridad y compromiso del cliente.</p></div>
+      </div>
+      <div class="val-card">
+        <div class="val-head">
+          <div class="val-icon">🌟</div>
+          <div class="val-title">Acompañamiento</div>
+        </div>
+        <div class="val-body"><p>Creemos que las mejores ideas nacen cuando <strong>distintos talentos se unen</strong>. Aquí nadie brilla solo: <strong>brillamos en conjunto</strong>.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr>
+
+<!-- ══════ MÉTODO — SERPENTINA ══════ -->
+<section id="metodo">
+  <div class="bpat"></div>
+  <div class="wrap">
+    <div class="sec-title">Nuestro <span class="acc">Método</span></div>
+    <p class="sec-sub">Un camino paso a paso — haz clic en cada etapa para ver el detalle</p>
+    <div class="road-wrap">
+
+      <!-- ROW 1: steps 1-2-3 → left to right -->
+      <div class="road-row">
+        <div class="rm-step active-step" onclick="toggleStep(this)">
+          <div class="rm-node">1</div>
+          <div class="rm-content">
+            <div class="rm-title">🗓️ Primera Reunión</div>
+            <div class="rm-desc">Nos compartes tus objetivos en medios digitales y las metas que deseas alcanzar. Alineamos expectativas desde el inicio.</div>
+          </div>
+        </div>
+        <div class="rm-step" onclick="toggleStep(this)">
+          <div class="rm-node">2</div>
+          <div class="rm-content">
+            <div class="rm-title">✅ Aprobación del Plan</div>
+            <div class="rm-desc">Te asesoramos sobre el plan que mejor se adapta a tus objetivos y te compartimos una propuesta detallada para tu revisión.</div>
+          </div>
+        </div>
+        <div class="rm-step" onclick="toggleStep(this)">
+          <div class="rm-node">3</div>
+          <div class="rm-content">
+            <div class="rm-title">📋 Recolección de Info</div>
+            <div class="rm-desc">Solicitamos logotipos, paleta de colores, misión, visión y valores para adaptar la estrategia a tu identidad.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONNECTOR → curves right to next row -->
+      <div class="road-connector conn-right">
+        <svg viewBox="0 0 80 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 5 Q70 5 70 20 Q70 35 10 35" stroke="url(#grad1)" stroke-width="2" stroke-dasharray="5 3" fill="none"/>
+          <polygon points="6,30 14,35 6,40" fill="#F5A623"/>
+          <defs><linearGradient id="grad1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#6B2FEB"/><stop offset="100%" stop-color="#F5A623"/></linearGradient></defs>
+        </svg>
+      </div>
+
+      <!-- ROW 2: steps 4-5-6 → right to left -->
+      <div class="road-row rtl">
+        <div class="rm-step" onclick="toggleStep(this)">
+          <div class="rm-node">4</div>
+          <div class="rm-content">
+            <div class="rm-title">💡 Lluvia de Ideas</div>
+            <div class="rm-desc">Reunión colaborativa para alinear tus ideas con nuestra visión estratégica y desarrollar contenido auténtico y coherente.</div>
+          </div>
+        </div>
+        <div class="rm-step" onclick="toggleStep(this)">
+          <div class="rm-node">5</div>
+          <div class="rm-content">
+            <div class="rm-title">🚀 ¡Manos a la Obra!</div>
+            <div class="rm-desc">Manual de Comunicaciones Inteligentes, estrategia digital, optimización de Instagram y configuración de Meta Ads.</div>
+          </div>
+        </div>
+        <div class="rm-step" onclick="toggleStep(this)">
+          <div class="rm-node">6</div>
+          <div class="rm-content">
+            <div class="rm-title">📝 Creación de Guiones</div>
+            <div class="rm-desc">Elaboramos guiones con hook atractivo y CTA. Te los compartimos antes de grabar para revisión y aprobación.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONNECTOR → curves left to next row -->
+      <div class="road-connector conn-left">
+        <svg viewBox="0 0 80 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M70 5 Q10 5 10 20 Q10 35 70 35" stroke="url(#grad2)" stroke-width="2" stroke-dasharray="5 3" fill="none"/>
+          <polygon points="74,30 66,35 74,40" fill="#F5A623"/>
+          <defs><linearGradient id="grad2" x1="1" y1="0" x2="0" y2="0"><stop offset="0%" stop-color="#6B2FEB"/><stop offset="100%" stop-color="#F5A623"/></linearGradient></defs>
+        </svg>
+      </div>
+
+      <!-- ROW 3: steps 7-8-9 → left to right -->
+      <div class="road-row">
+        <div class="rm-step" onclick="toggleStep(this)">
+          <div class="rm-node">7</div>
+          <div class="rm-content">
+            <div class="rm-title">🎬 Pauta Audiovisual</div>
+            <div class="rm-desc">Realizamos la grabación del contenido cuidando cada detalle para un resultado profesional y alineado a la estrategia.</div>
+          </div>
+        </div>
+        <div class="rm-step" onclick="toggleStep(this)">
+          <div class="rm-node">8</div>
+          <div class="rm-content">
+            <div class="rm-title">✂️ Edición + Captions</div>
+            <div class="rm-desc">Editamos en máximo 7 días y cargamos el contenido en Trello con los captions de cada video para tu revisión.</div>
+          </div>
+        </div>
+        <div class="rm-step" onclick="toggleStep(this)">
+          <div class="rm-node">9</div>
+          <div class="rm-content">
+            <div class="rm-title">📲 Publicación y Gestión</div>
+            <div class="rm-desc">Publicamos en tus perfiles en el día y hora acordados, con gestión puntual y ordenada del calendario.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONNECTOR → curves right to last row -->
+      <div class="road-connector conn-right">
+        <svg viewBox="0 0 80 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 5 Q70 5 70 20 Q70 35 10 35" stroke="url(#grad3)" stroke-width="2" stroke-dasharray="5 3" fill="none"/>
+          <polygon points="6,30 14,35 6,40" fill="#F5A623"/>
+          <defs><linearGradient id="grad3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#6B2FEB"/><stop offset="100%" stop-color="#F5A623"/></linearGradient></defs>
+        </svg>
+      </div>
+
+      <!-- ROW 4: step 10 centered -->
+      <div class="road-row" style="justify-content:center">
+        <div class="rm-step" onclick="toggleStep(this)" style="max-width:360px;border-color:rgba(245,166,35,.6);box-shadow:0 0 28px rgba(245,166,35,.25), inset 0 1px 0 rgba(255,255,255,.08)">
+          <div class="rm-node" style="border-color:var(--yellow);background:rgba(245,166,35,.1)">10</div>
+          <div class="rm-content">
+            <div class="rm-title" style="color:var(--yellow)">📊 Análisis de Métricas y Ads</div>
+            <div class="rm-desc">Gestionamos las campañas de Ads y al cierre de cada mes elaboramos un informe con KPIs para evaluar el desempeño y optimizar.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REPEAT -->
+      <div class="rm-repeat" style="margin-top:2rem;justify-content:center">
+        🔄 ¡Y ahora repetimos el proceso para seguir creciendo juntos!
+      </div>
+    </div>
+  </div>
+</section>
+<hr>
+
+<!-- ══════ ACUERDOS ══════ -->
+<section id="acuerdos">
+  <div class="wrap">
+    <div class="sec-title">Importante que<br><span class="acc">estemos de acuerdo</span></div>
+    <p class="sec-sub">Haz clic en cada punto para ver el detalle</p>
+    <div class="atabs">
+      <button class="atab active" onclick="showATab('si',this)">🟣 Pueden ser negociables</button>
+      <button class="atab atab-no" onclick="showATab('no',this)">🟡 No son negociables</button>
+    </div>
+    <div id="acuerdo-si" class="acuerdo-content active">
+      <div class="ac-card" onclick="toggleCard(this)"><div class="ac-head"><span class="ac-icon">⏱️</span><span class="ac-title">Horas de Pauta</span><span class="ac-arrow">▼</span></div><div class="ac-body"><p>Las horas de pauta pueden extenderse máximo una hora en las primeras 3 sesiones, ya que grabar es una habilidad que se desarrolla con la práctica.</p></div></div>
+      <div class="ac-card" onclick="toggleCard(this)"><div class="ac-head"><span class="ac-icon">📌</span><span class="ac-title">Trello</span><span class="ac-arrow">▼</span></div><div class="ac-body"><p>Nuestro método de entrega es Trello, sin embargo si eres poco tecnológico, podemos hacer excepciones y entregarlo por WhatsApp o correo.</p></div></div>
+      <div class="ac-card" onclick="toggleCard(this)"><div class="ac-head"><span class="ac-icon">🚨</span><span class="ac-title">Emergencias</span><span class="ac-arrow">▼</span></div><div class="ac-body"><p>Si tienes alguna emergencia con tu marca, procuramos estar ahí para ti, así no sea en horario laboral. Cubre: sanciones, pérdida de contenido o acceso a plataformas.</p></div></div>
+      <div class="ac-card" onclick="toggleCard(this)"><div class="ac-head"><span class="ac-icon">💬</span><span class="ac-title">Nuestra Comunicación</span><span class="ac-arrow">▼</span></div><div class="ac-body"><p>Podemos mantener la comunicación por el medio que prefieras. Proponemos WhatsApp, pero no estamos cerradas a otras apps.</p></div></div>
+      <div class="ac-card" onclick="toggleCard(this)"><div class="ac-head"><span class="ac-icon">💳</span><span class="ac-title">Métodos de Pago</span><span class="ac-arrow">▼</span></div><div class="ac-body"><p>Flexibilidad en métodos y modalidades: fraccionado o pago único. Aceptamos Zelle, Bs o efectivo.</p></div></div>
+      <div class="ac-card" onclick="toggleCard(this)"><div class="ac-head"><span class="ac-icon">➕</span><span class="ac-title">Publicaciones Adicionales</span><span class="ac-arrow">▼</span></div><div class="ac-body"><p>Podemos apoyar con publicaciones adicionales siempre que no requieran edición o diseño extra por parte del equipo.</p></div></div>
+    </div>
+    <div id="acuerdo-no" class="acuerdo-content no-tab">
+      <div class="ac-card" onclick="toggleCard(this)"><div class="ac-head"><span class="ac-icon">🤝</span><span class="ac-title">Necesitamos de Ti</span><span class="ac-arrow">▼</span></div><div class="ac-body"><p>No acompañamos a quien no quiere ser acompañado. Trabajamos de la mano contigo — necesitamos tu tiempo y disposición.</p></div></div>
+      <div class="ac-card" onclick="toggleCard(this)"><div class="ac-head"><span class="ac-icon">⚙️</span><span class="ac-title">El Método</span><span class="ac-arrow">▼</span></div><div class="ac-body"><p>Seguimos nuestro proceso comprobado: estructura y acompañamiento estratégico. Este no se negocia.</p></div></div>
+      <div class="ac-card" onclick="toggleCard(this)"><div class="ac-head"><span class="ac-icon">💡</span><span class="ac-title">Humanizamos tu Marca</span><span class="ac-arrow">▼</span></div><div class="ac-body"><p>No trabajamos solo con productos; humanizamos tu marca y le damos voz e intención a tus comunicaciones.</p></div></div>
+      <div class="ac-card" onclick="toggleCard(this)"><div class="ac-head"><span class="ac-icon">🎯</span><span class="ac-title">Marcas con Propósito</span><span class="ac-arrow">▼</span></div><div class="ac-body"><p>No trabajamos con marcas sin propósito, que no reconocen su qué, cómo y para qué.</p></div></div>
+      <div class="ac-card" onclick="toggleCard(this)"><div class="ac-head"><span class="ac-icon">📅</span><span class="ac-title">Planificación Previa</span><span class="ac-arrow">▼</span></div><div class="ac-body"><p>No trabajamos sin planificación: cada contenido es programado y validado previamente. Sin excepción.</p></div></div>
+      <div class="ac-card" onclick="toggleCard(this)"><div class="ac-head"><span class="ac-icon">🕐</span><span class="ac-title">Horarios de Trabajo</span><span class="ac-arrow">▼</span></div><div class="ac-body"><p>Trabajamos de lunes a viernes de 8 am a 9 pm. Fuera de ese horario solo se atienden emergencias.</p></div></div>
+      <div class="ac-card" onclick="toggleCard(this)"><div class="ac-head"><span class="ac-icon">💰</span><span class="ac-title">Pagos</span><span class="ac-arrow">▼</span></div><div class="ac-body"><p>Los pagos se realizan al iniciar la gestión con la cuenta. Sin excepciones.</p></div></div>
+    </div>
+  </div>
+</section>
+<hr>
+
+<!-- ══════ PROMESAS ══════ -->
+<section id="promesas">
+  <div class="bpat"></div>
+  <div class="wrap">
+    <div class="sec-title">¿Qué <span class="acc">prometemos<span style="color:var(--yellow)">?</span></span></div>
+    <p class="sec-sub">Transparencia total sobre lo que sí hacemos y lo que no</p>
+    <div class="ptabs">
+      <button class="ptab active" onclick="showPTab('si',this)">✅ Sí prometemos</button>
+      <button class="ptab ptab-no" onclick="showPTab('no',this)">❌ No prometemos</button>
+    </div>
+    <div id="ptab-si" class="pcontent psi active">
+      <div class="p-card"><div class="p-icon">📈</div><div class="p-title">Posicionamiento</div><p class="p-desc">Impulsamos el posicionamiento y la visibilización de tu marca en el mercado, fortaleciendo su presencia, diferenciación y reconocimiento ante tu audiencia ideal.</p></div>
+      <div class="p-card"><div class="p-icon">🎯</div><div class="p-title">Leads</div><p class="p-desc">Generamos leads de potenciales compradores e interesados en tu producto o servicio, conectándote con audiencias calificadas y oportunidades reales de conversión.</p></div>
+      <div class="p-card"><div class="p-icon">🗂️</div><div class="p-title">Estructura</div><p class="p-desc">Aportamos orden y estructura a tus publicaciones semanales, asegurando consistencia, coherencia de marca y planificación clara para sostener resultados.</p></div>
+      <div class="p-card"><div class="p-icon">✨</div><div class="p-title">Calidad</div><p class="p-desc">Desarrollamos contenido de calidad, coherente y alineado con tu marca, para comunicar con claridad tu propuesta de valor.</p></div>
+      <div class="p-card"><div class="p-icon">📊</div><div class="p-title">Métricas</div><p class="p-desc">Impulsamos el crecimiento de tu cuenta, aumentando el alcance, las interacciones y seguidores a través de una estrategia consistente orientada a resultados.</p></div>
+    </div>
+    <div id="ptab-no" class="pcontent pno">
+      <div class="p-card"><div class="p-icon">🤝</div><div class="p-title">Venta directa</div><p class="p-desc">El cierre de ventas dependerá de la gestión de tu equipo comercial. Nosotros generamos los leads; tu equipo los convierte.</p></div>
+      <div class="p-card"><div class="p-icon">⚡</div><div class="p-title">Viralización inmediata</div><p class="p-desc">No garantizamos viralización ni resultados inmediatos. El rendimiento depende de audiencia, algoritmo, mercado y consistencia.</p></div>
+      <div class="p-card"><div class="p-icon">⏰</div><div class="p-title">Publicar sin proceso</div><p class="p-desc">No iniciamos publicaciones antes de confirmar onboarding, accesos, lineamientos, materiales y aprobaciones necesarias.</p></div>
+      <div class="p-card"><div class="p-icon">💬</div><div class="p-title">Atención al cliente</div><p class="p-desc">No gestionamos la interacción diaria en plataformas. Orientamos con lineamientos de tono, pero la gestión operativa es de tu equipo.</p></div>
+      <div class="p-card"><div class="p-icon">💻</div><div class="p-title">Desarrollo web</div><p class="p-desc">No ofrecemos diseño web ni e-commerce, pero podemos recomendarte proveedores especializados y acompañarte en la coordinación.</p></div>
+      <div class="p-card"><div class="p-icon">📰</div><div class="p-title">Contenido impreso</div><p class="p-desc">Nuestro servicio se enfoca 100% en contenido digital para plataformas sociales. No desarrollamos contenido para medios impresos.</p></div>
+    </div>
+  </div>
+</section>
+<hr>
+
+<!-- ══════ CIERRE ══════ -->
+<section id="cierre">
+  <div class="bpat"></div>
+  <div class="wrap" style="text-align:center">
+    <h2 class="cierre-title"><span class="acc">Gracias por confiar</span><br>en nosotras</h2>
+    <p class="cierre-sub">y dejarnos acompañarte en este camino</p>
+    <p style="font-family:'DM Sans',sans-serif;font-size:clamp(1.2rem,2.5vw,1.8rem);font-weight:400;font-style:italic;color:var(--white);margin-bottom:2.5rem;letter-spacing:.04em;opacity:.9">¡Manos a la obra!</p>
+    <a href="#hero" class="cta">↑ Volver al inicio</a>
+  </div>
+</section>
+
+<script>
+// Scroll animations
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})
+},{threshold:0.12});
+document.querySelectorAll('section').forEach(s=>obs.observe(s));
+
+// Nav dots
+const sids=['hero','mision','valores','metodo','acuerdos','promesas','cierre'];
+const dots=document.querySelectorAll('.nd');
+const navObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const i=sids.indexOf(e.target.id);
+      dots.forEach((d,j)=>d.classList.toggle('active',i===j));
+    }
+  })
+},{threshold:0.4});
+sids.forEach(id=>{const el=document.getElementById(id);if(el)navObs.observe(el);});
+
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function toggleCard(card){card.classList.toggle('open');}
+function toggleStep(step){step.classList.toggle('active-step');}
+function showATab(tab,btn){
+  document.querySelectorAll('.acuerdo-content').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.atab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('acuerdo-'+tab).classList.add('active');
+  btn.classList.add('active');
+}
+function showPTab(tab,btn){
+  document.querySelectorAll('.pcontent').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('ptab-'+tab).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
